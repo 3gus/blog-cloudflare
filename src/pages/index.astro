@@ -198,32 +198,63 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 <style>
 	.home-intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: end;
-		gap: var(--spacing-6) var(--spacing-8);
+		justify-items: center;
+		gap: var(--spacing-6);
+		text-align: center;
 	}
 
-	/* Lifts the pill from the line box's bottom onto the last line's baseline */
-	.home-intro__rss {
-		margin-block-end: var(--spacing-2);
+	.home-intro .intro__title,
+	.home-intro .intro__subtitle {
+		margin-inline: auto;
 	}
 
 	.home-topics {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
 		align-items: center;
-		gap: var(--spacing-3) var(--spacing-4);
-		margin-block-start: var(--spacing-8);
+		gap: var(--spacing-3);
+		margin-block-start: var(--spacing-10);
 	}
 
-	@media (max-width: 720px) {
+	.home-topics .chips {
+		justify-content: center;
+	}
+
+	@media (max-width: 640px) {
 		.home-intro {
-			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-4);
 		}
 
 		.home-intro__rss {
-			justify-self: start;
-			margin-block-end: 0;
+			display: none;
+		}
+
+		.home-topics {
+			align-items: stretch;
+			margin-block-start: var(--spacing-6);
+		}
+
+		.home-topics .eyebrow {
+			display: none;
+		}
+
+		/* One swipeable row instead of four stacked ones */
+		.home-topics .chips {
+			flex-wrap: nowrap;
+			justify-content: flex-start;
+			overflow-x: auto;
+			margin-inline: calc(-1 * var(--frame-padding));
+			padding-inline: var(--frame-padding);
+			padding-block: 2px;
+			scrollbar-width: none;
+		}
+
+		.home-topics .chips::-webkit-scrollbar {
+			display: none;
+		}
+
+		.home-topics .chips > li {
+			flex-shrink: 0;
 		}
 	}
 </style>

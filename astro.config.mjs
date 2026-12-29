@@ -40,13 +40,6 @@ export default defineConfig({
 		},
 		{
 			provider: fontProviders.google(),
-			name: "Source Serif 4",
-			cssVariable: "--font-serif",
-			weights: [600, 700],
-			fallbacks: ["Georgia", "serif"],
-		},
-		{
-			provider: fontProviders.google(),
 			name: "JetBrains Mono",
 			cssVariable: "--font-mono",
 			weights: [400, 500],

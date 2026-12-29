@@ -1,42 +1,40 @@
-/*
-  theme.css -- your theme overrides. This is the file to edit to
-  retheme the site.
-
-  Every design token lives in src/styles/tokens.css (colors, type
-  scale, spacing, layout, shadows) with its default value. Override any
-  of them here: declarations in this file are unlayered, so they always
-  beat the @layer base defaults in tokens.css.
-
-  Colors are defined with light-dark(). Overriding with a plain color
-  changes light and dark mode at once; use light-dark(<light>, <dark>)
-  to set different values per mode.
-
-  Set the three brand tokens together, as in the example below:
-  --color-on-brand defaults to near-black in dark mode.
-
-  Webfonts are loaded in astro.config.mjs (--font-body, --font-mono).
-  Swap the loaded font there; use overrides here for system fonts or a
-  separate heading face.
-
-  Example:
-
-  :root {
-    --color-brand: light-dark(#0f766e, #2dd4bf);
-    --color-brand-hover: light-dark(#115e59, #5eead4);
-    --color-on-brand: light-dark(#ffffff, #0a0a0a);
-    --font-heading: "Iowan Old Style", Georgia, serif;
-    --radius-lg: 18px;
-    --radius-xl: 24px;
-  }
-*/
-
 :root {
-	--color-brand: light-dark(#b4441c, #f0835a);
-	--color-brand-hover: light-dark(#8f3514, #f5a07f);
-	--color-on-brand: light-dark(#ffffff, #0a0a0a);
-	--font-heading: var(--font-serif), Georgia, serif;
-	--font-weight-heading: 700;
+	--color-bg: light-dark(#f5f5f7, #000000);
+	--color-surface: light-dark(#ffffff, #1c1c1e);
+	--color-fill: light-dark(#e8e8ed, #2c2c2e);
+	--color-fill-strong: light-dark(#dcdce1, #3a3a3c);
+	--color-text: light-dark(#1d1d1f, #f5f5f7);
+	--color-text-secondary: light-dark(#6e6e73, #a1a1a6);
+	--color-muted: light-dark(#86868b, #8e8e93);
+	--color-border: light-dark(#d2d2d7, #38383a);
+	--color-border-subtle: light-dark(#e8e8ed, #2c2c2e);
+	--color-border-strong: light-dark(#c7c7cc, #48484a);
+	--color-ring: transparent;
+	--color-shadow: light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.5));
+	--color-shadow-strong: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.7));
+	--color-brand: light-dark(#0071e3, #2997ff);
+	--color-brand-hover: light-dark(#0077ed, #52a8ff);
+	--color-on-brand: #ffffff;
+
+	--font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-body);
+	--font-weight-heading: 600;
 	--font-weight-display: 700;
+	--tracking-tight: -0.028em;
+	--tracking-snug: -0.015em;
+	--font-size-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+
+	--radius-lg: 16px;
+	--radius-xl: 22px;
+	--card-padding: 0px;
+
+	--shadow-card: 0 2px 12px var(--color-shadow);
+	--shadow-card-hover: 0 12px 32px var(--color-shadow-strong);
+	--shadow-lg: 0 16px 48px var(--color-shadow-strong);
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-body);
+	letter-spacing: -0.006em;
 }
 
 h1,
@@ -45,22 +43,148 @@ h3:not(.eyebrow),
 .intro__title,
 .section-head__title {
 	font-family: var(--font-heading);
-	letter-spacing: -0.01em;
 }
 
-.intro__subtitle {
+/* No frame rails or crosshairs: sections breathe on whitespace alone */
+html:root body::before,
+html:root .band::before,
+html:root .band::after,
+html:root .site-header::before,
+html:root .site-header::after {
+	content: none;
+}
+
+html:root .band {
+	border-top-color: transparent;
+}
+
+html:root .site-header__inner {
+	border-inline: 0;
+}
+
+/* Frosted glass navigation bar */
+html:root .site-header {
+	background: light-dark(rgb(245 245 247 / 0.72), rgb(22 22 23 / 0.72));
+	backdrop-filter: saturate(180%) blur(20px);
+	-webkit-backdrop-filter: saturate(180%) blur(20px);
+	border-bottom: 0.5px solid light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+}
+
+/* Sentence-case labels instead of mono caps */
+html:root .eyebrow {
+	font-family: inherit;
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--color-text-secondary);
+}
+
+html:root .intro__subtitle {
+	font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	color: var(--color-text-secondary);
+	margin-top: var(--spacing-3);
+}
+
+html:root .section-head__title {
+	font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+	font-weight: 700;
+	letter-spacing: var(--tracking-tight);
+}
+
+/* Filled pills */
+html:root .chip {
+	padding: 4px 14px;
+	background: var(--color-surface);
+	box-shadow: none;
+	font-size: var(--font-size-sm);
+	color: var(--color-text);
+}
+
+html:root .chip:hover {
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	box-shadow: none;
+}
+
+html:root .post .chip {
+	padding: 1px 10px;
+	background: var(--color-fill);
+	font-size: var(--font-size-xs);
+	color: var(--color-text-secondary);
+}
+
+html:root .btn--ghost {
+	background: var(--color-surface);
+	box-shadow: none;
 	color: var(--color-brand);
 }
 
+html:root .arrow-link {
+	color: var(--color-brand);
+}
+
+/* Cards: white tiles with a soft lift on hover */
+html:root .post--card,
+html:root .post--feature {
+	background: var(--color-surface);
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	transition:
+		box-shadow var(--transition-base),
+		translate var(--transition-base);
+}
+
+html:root .post--card:hover,
+html:root .post--feature:hover {
+	translate: 0 -3px;
+}
+
+html:root .post--card .post__media,
+html:root .post--feature .post__media {
+	border-radius: 0;
+}
+
+html:root .post--card .post__link {
+	padding: var(--spacing-5) var(--spacing-5) var(--spacing-3);
+}
+
+html:root .post--card .post__footer {
+	padding: 0 var(--spacing-5) var(--spacing-5);
+}
+
+html:root .post__title {
+	font-weight: 600;
+	letter-spacing: var(--tracking-snug);
+}
+
+/* Article links in Apple blue, underline on hover only */
 .prose a,
 .post-content a {
 	color: var(--color-brand);
-	text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+	text-decoration-color: transparent;
 }
 
 .prose a:hover,
 .post-content a:hover {
-	color: var(--color-brand-hover);
+	text-decoration-color: currentColor;
+}
+
+@media (max-width: 640px) {
+	html:root .intro {
+		padding-block: var(--spacing-10) var(--spacing-8);
+	}
+
+	html:root .intro__title {
+		font-size: 2.5rem;
+	}
+
+	html:root .site-header {
+		position: sticky;
+	}
 }
 
 /* LiveSearch status text is hardcoded in English; swap it via CSS. */
