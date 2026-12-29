@@ -245,26 +245,28 @@ const year = new Date().getFullYear();
 					}
 				</div>
 			</div>
-			<nav id="mobile-menu" class="mobile-menu" aria-label="Menu" hidden>
-				<ul class="mobile-menu__main">
-					{menuItems.map((item) => (
-						<li>
-							<a href={item.url} aria-current={navCurrent(item.url)}>
-								{item.label}
-							</a>
-						</li>
-					))}
-				</ul>
-				<p class="mobile-menu__label">Kategori</p>
-				<ul class="mobile-menu__topics">
-					{TOPICS.map((t) => (
-						<li>
-							<a href={`/category/${t.slug}`}>{t.label}</a>
-						</li>
-					))}
-				</ul>
-			</nav>
 		</header>
+		<!-- Outside the header: its backdrop-filter would make the header the
+		     containing block for this fixed overlay and clip it to the bar. -->
+		<nav id="mobile-menu" class="mobile-menu" aria-label="Menu" hidden>
+			<ul class="mobile-menu__main">
+				{menuItems.map((item) => (
+					<li>
+						<a href={item.url} aria-current={navCurrent(item.url)}>
+							{item.label}
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="mobile-menu__label">Kategori</p>
+			<ul class="mobile-menu__topics">
+				{TOPICS.map((t) => (
+					<li>
+						<a href={`/category/${t.slug}`}>{t.label}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
 		<script is:inline>
 			// Inline, so the height is set before the browser scrolls to a URL fragment
 			(function () {

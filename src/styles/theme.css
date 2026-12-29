@@ -90,6 +90,7 @@ h3:not(.eyebrow),
 /* ---------- Global nav: a bold dark bar in both themes ---------- */
 
 :root:root:root .site-header {
+	z-index: 70;
 	--nav-fg: #f5f5f7;
 	--nav-fg-dim: rgb(245 245 247 / 0.72);
 	position: sticky;
@@ -269,7 +270,7 @@ h3:not(.eyebrow),
 .mobile-menu {
 	position: fixed;
 	inset: 56px 0 0;
-	z-index: 49;
+	z-index: 60;
 	overflow-y: auto;
 	padding: var(--spacing-6) var(--frame-padding) var(--spacing-12);
 	background: #000;
