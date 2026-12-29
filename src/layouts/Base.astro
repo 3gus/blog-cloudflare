@@ -11,6 +11,7 @@ import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { TOPICS } from "../utils/topics";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -228,6 +229,13 @@ const year = new Date().getFullYear();
 							></path></svg
 						>
 					</a>
+					<button type="button" class="icon-btn header-btn theme-toggle" aria-label="Ganti tema terang/gelap">
+						<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg>
+						<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+					</button>
+					<button type="button" class="icon-btn header-btn menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line--top" d="M4 9h16"></path><path class="menu-line menu-line--bottom" d="M4 15h16"></path></svg>
+					</button>
 					{
 						isLoggedIn && (
 							<a href="/_emdash/admin" class="btn btn--ghost btn--sm nav-admin">
@@ -237,6 +245,25 @@ const year = new Date().getFullYear();
 					}
 				</div>
 			</div>
+			<nav id="mobile-menu" class="mobile-menu" aria-label="Menu" hidden>
+				<ul class="mobile-menu__main">
+					{menuItems.map((item) => (
+						<li>
+							<a href={item.url} aria-current={navCurrent(item.url)}>
+								{item.label}
+							</a>
+						</li>
+					))}
+				</ul>
+				<p class="mobile-menu__label">Kategori</p>
+				<ul class="mobile-menu__topics">
+					{TOPICS.map((t) => (
+						<li>
+							<a href={`/category/${t.slug}`}>{t.label}</a>
+						</li>
+					))}
+				</ul>
+			</nav>
 		</header>
 		<script is:inline>
 			// Inline, so the height is set before the browser scrolls to a URL fragment
@@ -458,6 +485,33 @@ const year = new Date().getFullYear();
 				btn.addEventListener("click", () => {
 					setTheme(btn.dataset.theme || "system");
 				});
+			});
+
+			// Header light/dark toggle: flips whatever is showing right now
+			const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+			document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+				const isDark =
+					root.classList.contains("dark") ||
+					(!root.classList.contains("light") && darkQuery.matches);
+				setTheme(isDark ? "light" : "dark");
+			});
+
+			// Full-screen menu on phones
+			const menuBtn = document.querySelector<HTMLButtonElement>(".menu-toggle");
+			const menu = document.getElementById("mobile-menu");
+			function setMenu(open: boolean) {
+				if (!menuBtn || !menu) return;
+				menu.hidden = !open;
+				menuBtn.setAttribute("aria-expanded", String(open));
+				menuBtn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+				document.documentElement.classList.toggle("menu-open", open);
+			}
+			menuBtn?.addEventListener("click", () => setMenu(menu?.hidden ?? false));
+			menu?.addEventListener("click", (e) => {
+				if ((e.target as HTMLElement).closest("a")) setMenu(false);
+			});
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape") setMenu(false);
 			});
 		</script>
 

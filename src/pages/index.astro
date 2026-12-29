@@ -7,6 +7,7 @@ import {
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { TOPICS } from "../utils/topics";
 
 // Limit to what we render (1 featured + 12 grid). The DB does the slicing
 // instead of fetching every post and discarding the tail in JS.
@@ -21,20 +22,7 @@ const [{ entries: posts, cacheHint }, settings] = await Promise.all([
 ]);
 const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
 
-// Static on purpose: per-category counts cost thousands of D1 row reads per view.
-const TOPICS = [
-	{ slug: "blogging", label: "Blogging" },
-	{ slug: "gadget", label: "Gadget" },
-	{ slug: "tutorial-komputer", label: "Tutorial Komputer" },
-	{ slug: "curhat", label: "Curhat" },
-	{ slug: "info-kesehatan", label: "Info Kesehatan" },
-	{ slug: "wisata", label: "Wisata" },
-	{ slug: "bisnis", label: "Bisnis" },
-	{ slug: "desain-grafis", label: "Desain Grafis" },
-	{ slug: "kabar-trenggalek", label: "Kabar Trenggalek" },
-	{ slug: "pemerintahan-desa", label: "Pemerintahan Desa" },
-	{ slug: "lowongan-kerja", label: "Lowongan Kerja" },
-];
+
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 

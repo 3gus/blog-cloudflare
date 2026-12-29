@@ -87,80 +87,265 @@ h3:not(.eyebrow),
 	padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
 }
 
-/* ---------- Global nav: one slim frosted row, plain text links ---------- */
+/* ---------- Global nav: a bold dark bar in both themes ---------- */
 
 :root:root:root .site-header {
+	--nav-fg: #f5f5f7;
+	--nav-fg-dim: rgb(245 245 247 / 0.72);
 	position: sticky;
-	background: light-dark(rgb(245 245 247 / 0.8), rgb(22 22 23 / 0.8));
+	background: rgb(0 0 0 / 0.82);
 	backdrop-filter: saturate(180%) blur(20px);
 	-webkit-backdrop-filter: saturate(180%) blur(20px);
-	border-bottom: 0.5px solid light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+	border-bottom: 0.5px solid rgb(255 255 255 / 0.1);
+	color: var(--nav-fg);
 }
 
 :root:root:root .site-header__inner {
 	flex-wrap: nowrap;
-	min-height: 48px;
+	min-height: 56px;
 	padding-block: 0;
-	gap: var(--spacing-6);
+	gap: var(--spacing-8);
 	border-inline: 0;
 }
 
+:root:root:root .brand {
+	gap: 10px;
+	font-family: var(--font-heading);
+	font-size: 1.1875rem;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--nav-fg);
+}
+
 :root:root:root .brand__mark {
-	width: 1.625rem;
-	height: 1.625rem;
-	border-radius: 7px;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #2997ff 0%, #0050c8 55%, #5e2bd6 100%);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.18),
+		0 2px 10px rgb(41 151 255 / 0.35);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 800;
+}
+
+:root:root:root .brand__name {
+	max-width: none;
 }
 
 :root:root:root .site-nav {
 	order: 0;
 	flex-basis: auto;
 	margin-inline-start: 0;
+	align-self: stretch;
 }
 
 :root:root:root .site-nav ul {
+	height: 100%;
 	flex-wrap: nowrap;
-	gap: var(--spacing-5);
+	gap: var(--spacing-6);
+}
+
+:root:root:root .site-nav li {
+	display: flex;
 }
 
 :root:root:root .site-nav a {
-	padding: 4px 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 0;
 	border-radius: 0;
 	background: none;
 	box-shadow: none;
-	font-size: 0.8125rem;
-	font-weight: 400;
-	color: var(--color-text-secondary);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--nav-fg-dim);
 }
 
 :root:root:root .site-nav a:hover,
 :root:root:root .site-nav a[aria-current] {
 	background: none;
 	box-shadow: none;
-	color: var(--color-text);
+	color: var(--nav-fg);
 }
 
-:root:root:root .site-nav a[aria-current] {
-	font-weight: 600;
+/* Active page: a short brand-blue bar along the bottom edge */
+:root:root:root .site-nav a[aria-current]::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: #2997ff;
 }
 
+:root:root:root .header-btn {
+	display: inline-grid;
+}
+
+:root:root:root .header-btn,
 :root:root:root .site-search-link {
+	place-items: center;
+	width: 36px;
+	height: 36px;
 	border: 0;
-	box-shadow: none;
+	border-radius: 50%;
 	background: none;
+	box-shadow: none;
+	color: var(--nav-fg);
+	cursor: pointer;
+}
+
+:root:root:root .header-btn:hover,
+:root:root:root .site-search-link:hover {
+	background: rgb(255 255 255 / 0.12);
+}
+
+:root:root:root .header-btn svg,
+:root:root:root .site-search-link svg {
+	width: 20px;
+	height: 20px;
+}
+
+/* Moon in light mode, sun in dark mode */
+.theme-toggle .icon-sun {
+	display: none;
+}
+:root.dark .theme-toggle .icon-sun {
+	display: block;
+}
+:root.dark .theme-toggle .icon-moon {
+	display: none;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not(.light) .theme-toggle .icon-sun {
+		display: block;
+	}
+	:root:not(.light) .theme-toggle .icon-moon {
+		display: none;
+	}
+}
+
+/* Desktop search field, restyled for the dark bar */
+:root:root:root .site-search .site-search-input {
+	border: 0;
+	background: rgb(255 255 255 / 0.12);
+	color: var(--nav-fg);
+}
+
+:root:root:root .site-search .site-search-input::placeholder {
+	color: var(--nav-fg-dim);
+}
+
+:root:root:root .site-search__icon {
+	color: var(--nav-fg-dim);
+}
+
+:root:root:root .site-search__kbd {
+	display: none;
+}
+
+:root:root:root .menu-toggle {
+	display: none;
+}
+
+.menu-line {
+	transition: transform var(--transition-base);
+	transform-origin: center;
+}
+
+.menu-open .menu-line--top {
+	transform: translateY(3px) rotate(45deg);
+}
+
+.menu-open .menu-line--bottom {
+	transform: translateY(-3px) rotate(-45deg);
+}
+
+/* Full-screen menu (phones) */
+.mobile-menu {
+	position: fixed;
+	inset: 56px 0 0;
+	z-index: 49;
+	overflow-y: auto;
+	padding: var(--spacing-6) var(--frame-padding) var(--spacing-12);
+	background: rgb(0 0 0 / 0.94);
+	backdrop-filter: saturate(180%) blur(20px);
+	-webkit-backdrop-filter: saturate(180%) blur(20px);
+	color: #f5f5f7;
+	animation: menu-in 240ms var(--ease-out);
+}
+
+.mobile-menu[hidden] {
+	display: none;
+}
+
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
+.mobile-menu ul {
+	list-style: none;
+}
+
+.mobile-menu__main a {
+	display: block;
+	padding-block: 8px;
+	font-family: var(--font-heading);
+	font-size: 1.75rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: #f5f5f7;
+	text-decoration: none;
+}
+
+.mobile-menu__main a[aria-current] {
+	color: #2997ff;
+}
+
+.mobile-menu__label {
+	margin-top: var(--spacing-8);
+	margin-bottom: var(--spacing-2);
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	color: rgb(245 245 247 / 0.56);
+}
+
+.mobile-menu__topics a {
+	display: block;
+	padding-block: 7px;
+	font-size: 1.0625rem;
+	font-weight: 500;
+	color: rgb(245 245 247 / 0.86);
+	text-decoration: none;
+}
+
+.menu-open body {
+	overflow: hidden;
 }
 
 @media (max-width: 640px) {
-	/* The mark alone; the site name already heads the page */
-	:root:root:root .brand__name {
+	:root:root:root .site-header__inner {
+		min-height: 56px;
+		gap: var(--spacing-2);
+	}
+
+	:root:root:root .site-nav {
 		display: none;
 	}
 
-	:root:root:root .site-header__inner {
-		gap: var(--spacing-5);
+	:root:root:root .site-header__actions {
+		gap: 2px;
 	}
 
-	:root:root:root .site-nav a {
-		font-size: 0.875rem;
+	:root:root:root .menu-toggle {
+		display: inline-grid;
 	}
 }
 
