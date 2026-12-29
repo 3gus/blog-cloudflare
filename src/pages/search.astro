@@ -48,26 +48,26 @@ const rows = results.map((result) => {
 });
 
 const countLabel = nextCursor
-	? `Top ${rows.length} results`
-	: `${rows.length} ${rows.length === 1 ? "result" : "results"}`;
+	? `${rows.length} hasil teratas`
+	: `${rows.length} hasil`;
 ---
 
 <Base
-	title={query ? `Search: ${query}` : "Search"}
-	description="Search blog posts"
+	title={query ? `Cari: ${query}` : "Cari"}
+	description="Cari artikel di blog"
 >
 	<header class="band intro">
 		<div class="frame">
-			<p class="eyebrow">Search</p>
-			<h1 class="intro__title">What are you looking for?</h1>
+			<p class="eyebrow">Cari</p>
+			<h1 class="intro__title">Mau cari apa?</h1>
 			<form
 				method="get"
 				action="/search"
 				role="search"
-				aria-label="Posts"
+				aria-label="Artikel"
 				class="search-form"
 			>
-				<label for="search-query" class="sr-only">Search posts</label>
+				<label for="search-query" class="sr-only">Cari artikel</label>
 				<div class="search-field">
 					<svg
 						class="search-field__icon"
@@ -87,17 +87,17 @@ const countLabel = nextCursor
 						type="search"
 						name="q"
 						value={query}
-						placeholder="Search posts"
+						placeholder="Cari artikel"
 						autofocus={!query}
 					/>
-					<button type="submit" class="btn search-field__submit">Search</button>
+					<button type="submit" class="btn search-field__submit">Cari</button>
 				</div>
 			</form>
 			{
 				!query && (
 					<p class="search-hint">
 						Searches post titles and full text. Not sure where to start?{" "}
-						<a href="/posts">Browse all posts</a>.
+						<a href="/posts">Lihat semua artikel</a>.
 					</p>
 				)
 			}
@@ -110,8 +110,8 @@ const countLabel = nextCursor
 				<div class="frame">
 					{searchUnavailable ? (
 						<div class="empty-state">
-							<h2 class="empty-state__title">Search isn't available right now</h2>
-							<p class="empty-state__text">Please try again later.</p>
+							<h2 class="empty-state__title">Pencarian sedang tidak tersedia</h2>
+							<p class="empty-state__text">Silakan coba lagi nanti.</p>
 						</div>
 					) : rows.length > 0 ? (
 						<>
@@ -120,7 +120,7 @@ const countLabel = nextCursor
 									<strong>{countLabel}</strong> for “{query}”
 								</p>
 								<a href="/posts" class="arrow-link">
-									All posts
+									Semua artikel
 									<svg
 										viewBox="0 0 24 24"
 										fill="none"
@@ -174,14 +174,14 @@ const countLabel = nextCursor
 						</>
 					) : (
 						<div class="empty-state">
-							<h2 class="empty-state__title">No results for “{query}”</h2>
+							<h2 class="empty-state__title">Tidak ada hasil untuk “{query}”</h2>
 							<p class="empty-state__text">
-								Check the spelling, try fewer or different words, or browse
+								Periksa ejaan, coba kata lain yang lebih sedikit, atau
 								every post instead.
 							</p>
 							<div class="empty-state__actions">
 								<a href="/posts" class="btn btn--ghost">
-									Browse all posts
+									Lihat semua artikel
 								</a>
 							</div>
 						</div>

@@ -52,8 +52,8 @@ const filteredPosts = posts.map((post) => ({
 ---
 
 <Base
-	title={`Posts tagged "${term.label}"`}
-	description={`All posts tagged with ${term.label}`}
+	title={`Tag ${term.label}`}
+	description={`Semua artikel dengan tag ${term.label}`}
 >
 	<header class="band intro">
 		<div class="frame archive-intro">
@@ -61,11 +61,11 @@ const filteredPosts = posts.map((post) => ({
 				<p class="eyebrow">Tag</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">
-					{term.description || `Posts tagged ${term.label}, newest first.`}
+					{term.description || `Artikel dengan tag ${term.label}, dari yang terbaru.`}
 				</p>
 			</div>
 			<a href="/posts" class="arrow-link">
-				All posts
+				Semua artikel
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -109,7 +109,7 @@ const filteredPosts = posts.map((post) => ({
 						<p class="empty-state__text">
 							{cursor
 								? "This page is past the last post."
-								: `No posts have been tagged ${term.label} so far.`}
+								: `Belum ada artikel dengan tag ${term.label}.`}
 						</p>
 						<div class="empty-state__actions">
 							<a

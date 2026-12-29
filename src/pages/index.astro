@@ -8,9 +8,9 @@ import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
-// Limit to what we render (1 featured + 6 grid). The DB does the slicing
+// Limit to what we render (1 featured + 12 grid). The DB does the slicing
 // instead of fetching every post and discarding the tail in JS.
-const POSTS_PER_PAGE = 7;
+const POSTS_PER_PAGE = 13;
 
 const [{ entries: posts, cacheHint }, settings] = await Promise.all([
 	getEmDashCollection("posts", {
@@ -20,6 +20,21 @@ const [{ entries: posts, cacheHint }, settings] = await Promise.all([
 	getSiteSettings(),
 ]);
 const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
+
+// Static on purpose: per-category counts cost thousands of D1 row reads per view.
+const TOPICS = [
+	{ slug: "blogging", label: "Blogging" },
+	{ slug: "gadget", label: "Gadget" },
+	{ slug: "tutorial-komputer", label: "Tutorial Komputer" },
+	{ slug: "curhat", label: "Curhat" },
+	{ slug: "info-kesehatan", label: "Info Kesehatan" },
+	{ slug: "wisata", label: "Wisata" },
+	{ slug: "bisnis", label: "Bisnis" },
+	{ slug: "desain-grafis", label: "Desain Grafis" },
+	{ slug: "kabar-trenggalek", label: "Kabar Trenggalek" },
+	{ slug: "pemerintahan-desa", label: "Pemerintahan Desa" },
+	{ slug: "lowongan-kerja", label: "Lowongan Kerja" },
+];
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
@@ -31,10 +46,10 @@ const hasMorePosts = posts.length > POSTS_PER_PAGE;
 const featuredPost = visiblePosts.find((p) => p.data.featured_image);
 const featuredIndex = featuredPost ? visiblePosts.indexOf(featuredPost) : -1;
 
-// Get remaining posts (exclude featured if found, limit to 6 for grid)
+// Get remaining posts (exclude featured if found, limit to 12 for grid)
 const gridPosts = visiblePosts
 	.filter((_, i) => i !== featuredIndex)
-	.slice(0, 6);
+	.slice(0, 12);
 
 // Single batched query for tags across the featured post + grid posts.
 // Avoids the N+1 pattern of calling getEntryTerms() per entry.
@@ -65,7 +80,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 	<header class="band intro">
 		<div class="frame home-intro">
 			<div>
-				<p class="eyebrow">Blog</p>
+				<p class="eyebrow">Blog Pribadi</p>
 				<h1 class="intro__title">{siteTitle}</h1>
 				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
 			</div>
@@ -90,6 +105,18 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 				RSS feed
 			</a>
 		</div>
+		<nav class="frame home-topics" aria-label="Kategori">
+			<span class="eyebrow">Jelajahi</span>
+			<ul class="chips">
+				{TOPICS.map((t) => (
+					<li>
+						<a href={`/category/${t.slug}`} class="chip">
+							{t.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
 	</header>
 
 	{
@@ -97,7 +124,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			<section class="band section">
 				<div class="frame">
 					<div class="empty-state">
-						<h2 class="empty-state__title">No posts yet</h2>
+						<h2 class="empty-state__title">Belum ada artikel</h2>
 						<p class="empty-state__text">
 							Create your first post in the admin panel.
 						</p>
@@ -130,11 +157,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 						<div class="frame">
 							<div class="section-head">
 								<h2 id="latest-posts" class="section-head__title">
-									Latest posts
+									Artikel terbaru
 								</h2>
 								{hasMorePosts && (
 									<a href="/posts" class="arrow-link">
-										View all<span class="sr-only"> posts</span>
+										Lihat semua<span class="sr-only"> artikel</span>
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"
@@ -179,6 +206,14 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 	/* Lifts the pill from the line box's bottom onto the last line's baseline */
 	.home-intro__rss {
 		margin-block-end: var(--spacing-2);
+	}
+
+	.home-topics {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3) var(--spacing-4);
+		margin-block-start: var(--spacing-8);
 	}
 
 	@media (max-width: 720px) {

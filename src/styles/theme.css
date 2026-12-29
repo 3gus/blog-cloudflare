@@ -31,4 +31,50 @@
 */
 
 :root {
+	--color-brand: light-dark(#b4441c, #f0835a);
+	--color-brand-hover: light-dark(#8f3514, #f5a07f);
+	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	--font-heading: var(--font-serif), Georgia, serif;
+	--font-weight-heading: 700;
+	--font-weight-display: 700;
+}
+
+h1,
+h2,
+h3,
+.intro__title,
+.section-head__title {
+	font-family: var(--font-heading);
+	letter-spacing: -0.01em;
+}
+
+.intro__subtitle {
+	color: var(--color-brand);
+}
+
+.prose a,
+.post-content a {
+	color: var(--color-brand);
+	text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+}
+
+.prose a:hover,
+.post-content a:hover {
+	color: var(--color-brand-hover);
+}
+
+/* LiveSearch status text is hardcoded in English; swap it via CSS. */
+.emdash-live-search-loading,
+.emdash-live-search-no-results {
+	font-size: 0 !important;
+}
+.emdash-live-search-loading::after,
+.emdash-live-search-no-results::after {
+	font-size: var(--font-size-sm);
+}
+.emdash-live-search-loading::after {
+	content: "Mencari…";
+}
+.emdash-live-search-no-results::after {
+	content: "Tidak ditemukan";
 }
