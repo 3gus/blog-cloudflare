@@ -4,9 +4,16 @@ import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
 	output: "server",
+	cache: {
+		provider: {
+			name: "mastrigus-epoch",
+			entrypoint: fileURLToPath(new URL("./src/cache/epoch-provider.ts", import.meta.url)),
+		},
+	},
 	adapter: cloudflare(),
 	image: {
 		layout: "constrained",

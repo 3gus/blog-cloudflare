@@ -23,6 +23,10 @@ export default defineConfig({
 			MEDIA: bindings.r2({
 				name: "my-emdash-media",
 			}),
+			// Bumped on every content write; mastrigus-redirects keys its page cache on it.
+			CACHE_EPOCH: bindings.kv({
+				id: "d4f170030dda49f7b28a00049fb12e4e",
+			}),
 			EMDASH_ROOMS: bindings.durableObject({
 				worker: "blog-cloudflare",
 				exportName: "EmDashRoom",
