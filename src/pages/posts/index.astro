@@ -1,5 +1,5 @@
 ---
-import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { getEmDashCollection } from "emdash";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
@@ -19,27 +19,12 @@ const {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-// Single batched query for tags across all posts, instead of one
-// getEntryTerms() call per post (which would be N round-trips).
-// Bylines are already hydrated on entry.data.bylines.
-const tagsByEntry = await getTermsForEntries(
-	"posts",
-	posts.map((p) => p.data.id),
-	"tag",
-);
-
-const postsWithTags = posts.map((post) => ({
-	post,
-	tags: tagsByEntry.get(post.data.id) ?? [],
-}));
 ---
 
 <Base title="Semua Artikel" description="Semua artikel di blog Mas Trigus">
 	<header class="band intro">
 		<div class="frame">
-			<p class="eyebrow">Arsip</p>
 			<h1 class="intro__title">Semua Artikel</h1>
-			<p class="intro__lead">Semua tulisan, dari yang terbaru.</p>
 		</div>
 	</header>
 
@@ -49,12 +34,12 @@ const postsWithTags = posts.map((post) => ({
 				posts.length === 0 ? (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "No posts yet"}
+							{cursor ? "Tidak ada lagi" : "Belum ada artikel"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "You have reached the end of the archive."
-								: "Published posts will show up here."}
+								? "Anda sudah sampai di akhir arsip."
+								: "Artikel yang terbit akan muncul di sini."}
 						</p>
 						{cursor && (
 							<div class="empty-state__actions">
@@ -67,9 +52,9 @@ const postsWithTags = posts.map((post) => ({
 				) : (
 					<>
 						<ol class="archive__list">
-							{postsWithTags.map(({ post, tags }) => (
+							{posts.map((post) => (
 								<li>
-									<PostCard post={post} tags={tags} variant="row" />
+									<PostCard post={post} variant="row" />
 								</li>
 							))}
 						</ol>
@@ -95,7 +80,11 @@ const postsWithTags = posts.map((post) => ({
 		list-style: none;
 	}
 
+	.archive__list > li {
+		padding-block: 20px;
+	}
+
 	.archive__list > li + li {
-		border-block-start: 1px solid var(--color-border);
+		border-block-start: 0.5px solid var(--color-border);
 	}
 </style>

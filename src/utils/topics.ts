@@ -15,3 +15,14 @@ export const TOPICS = [
 	{ slug: "pemerintahan-desa", label: "Pemerintahan Desa" },
 	{ slug: "lowongan-kerja", label: "Lowongan Kerja" },
 ];
+
+type Term = { slug: string; label: string };
+
+/**
+ * The one category to show above a title. Terms come sorted by label, so a
+ * hand-picked topic wins over a side category, and "Tak Berkategori" never shows.
+ */
+export function primaryCategory(terms: readonly Term[] | undefined): Term | undefined {
+	const real = (terms ?? []).filter((t) => t.slug !== "tak-berkategori");
+	return real.find((t) => TOPICS.some((topic) => topic.slug === t.slug)) ?? real[0];
+}

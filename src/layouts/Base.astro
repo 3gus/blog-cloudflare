@@ -1,7 +1,6 @@
 ---
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import {
-	WidgetArea,
 	EmDashHead,
 	EmDashBodyStart,
 	EmDashBodyEnd,
@@ -112,7 +111,8 @@ const year = new Date().getFullYear();
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<meta name="theme-color" content="#000000" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
@@ -147,20 +147,20 @@ const year = new Date().getFullYear();
 						siteLogo ? (
 							<img
 								src={siteLogo.url}
-								alt={siteLogo.alt || siteTitle}
+								alt=""
 								class="brand__logo"
+								width="30"
+								height="30"
 							/>
 						) : (
-							<>
-								{monogram && (
-									<span class="brand__mark" aria-hidden="true">
-										{monogram}
-									</span>
-								)}
-								<span class="brand__name">{siteTitle}</span>
-							</>
+							monogram && (
+								<span class="brand__mark" aria-hidden="true">
+									{monogram}
+								</span>
+							)
 						)
 					}
+					<span class="brand__name">{siteTitle}</span>
 				</a>
 				{
 					menuItems.length > 0 && (
@@ -286,208 +286,37 @@ const year = new Date().getFullYear();
 			<slot />
 		</main>
 
-		<footer class="site-footer band">
-			<div class="frame site-footer__grid">
-				<div class="site-footer__brand">
-					<a href="/" class="brand">
-						{
-							siteLogo ? (
-								<img
-									src={siteLogo.url}
-									alt={siteLogo.alt || siteTitle}
-									class="brand__logo"
-								/>
-							) : (
-								<>
-									{monogram && (
-										<span class="brand__mark" aria-hidden="true">
-											{monogram}
-										</span>
-									)}
-									<span class="brand__name">{siteTitle}</span>
-								</>
-							)
-						}
-					</a>
-					{siteTagline && <p class="site-footer__tagline">{siteTagline}</p>}
-				</div>
-				{
-					menuItems.length > 0 && (
-						<nav class="site-footer__col" aria-labelledby="footer-navigate">
-							<h2 id="footer-navigate" class="eyebrow">
-								Navigasi
-							</h2>
-							<ul class="site-footer__links">
-								{menuItems.map((item) => (
-									<li>
-										<a
-											href={item.url}
-											target={item.target}
-											rel={
-												item.target === "_blank"
-													? "noopener noreferrer"
-													: undefined
-											}
-										>
-											{item.label}
-										</a>
-									</li>
-								))}
-							</ul>
-						</nav>
-					)
-				}
-				<div class="site-footer__col">
-					<h2 class="eyebrow">Ikuti</h2>
-					<ul class="site-footer__links">
+		<footer class="site-footer">
+			<div class="frame site-footer__inner">
+				<p class="site-footer__about">
+					<strong>{siteTitle}</strong>
+					{siteTagline && <span>{siteTagline}</span>}
+				</p>
+				<ul class="site-footer__links">
+					{menuItems.map((item) => (
 						<li>
-							<a href="/rss.xml">
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.75"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									aria-hidden="true"
-									><path d="M4 11a9 9 0 0 1 9 9"></path><path
-										d="M4 4a16 16 0 0 1 16 16"></path><circle
-										cx="5"
-										cy="19"
-										r="1"></circle></svg
-								>
-								RSS feed
-							</a>
+							<a href={item.url}>{item.label}</a>
 						</li>
-					</ul>
-				</div>
-				<div class="site-footer__col site-footer__widgets">
-					<WidgetArea name="footer" />
-				</div>
-			</div>
-			<div class="band site-footer__bottom">
-				<div class="frame site-footer__bottom-inner">
-					<p class="site-footer__meta">
-						{`© ${year} ${siteTitle}.`} Dibangun dengan{" "}
-						<a href="https://emdashcms.com">EmDash</a>
-					</p>
-					<div class="theme-switcher" role="group" aria-label="Tema warna">
-						<button
-							type="button"
-							class="theme-btn"
-							data-theme="light"
-							aria-label="Terang"
-						>
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.75"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-								><circle cx="12" cy="12" r="4"></circle><path
-									d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-								></path></svg
-							>
-						</button>
-						<button
-							type="button"
-							class="theme-btn"
-							data-theme="dark"
-							aria-label="Gelap"
-						>
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.75"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-								><path
-									d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-								></path></svg
-							>
-						</button>
-						<button
-							type="button"
-							class="theme-btn"
-							data-theme="system"
-							aria-label="Sistem"
-						>
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.75"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-								><rect x="2" y="3" width="20" height="14" rx="2"></rect><path
-									d="M8 21h8M12 17v4"></path></svg
-							>
-						</button>
-					</div>
-				</div>
+					))}
+					<li>
+						<a href="/rss.xml" type="application/rss+xml">RSS</a>
+					</li>
+				</ul>
+				<p class="site-footer__legal">
+					Hak cipta © {year} {siteTitle}. Semua hak dilindungi.
+				</p>
 			</div>
 		</footer>
 
 		<script>
-			// Theme switcher
-			const themeBtns =
-				document.querySelectorAll<HTMLButtonElement>(".theme-btn");
 			const root = document.documentElement;
 
-			function setCookie(
-				name: string,
-				value: string,
-				maxAge: number = 31536000,
-			) {
+			function setTheme(theme: "light" | "dark") {
 				const secure = location.protocol === "https:" ? "; Secure" : "";
-				if (value === "") {
-					document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax${secure}`;
-				} else {
-					document.cookie = `${name}=${value}; path=/; max-age=${maxAge}; SameSite=Lax${secure}`;
-				}
+				document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax${secure}`;
+				root.classList.remove("light", "dark");
+				root.classList.add(theme);
 			}
-
-			function setTheme(theme: string) {
-				if (theme === "system") {
-					setCookie("theme", "");
-					root.classList.remove("light", "dark");
-				} else {
-					setCookie("theme", theme);
-					root.classList.remove("light", "dark");
-					root.classList.add(theme);
-				}
-				updateActiveBtn(theme);
-			}
-
-			function updateActiveBtn(theme: string) {
-				themeBtns.forEach((btn) => {
-					const active = btn.dataset.theme === theme;
-					btn.classList.toggle("active", active);
-					btn.setAttribute("aria-pressed", String(active));
-				});
-			}
-
-			function getStoredTheme(): string {
-				const row = document.cookie
-					.split("; ")
-					.find((item) => item.startsWith("theme="));
-				return row?.slice(6) || "system";
-			}
-
-			// Initialize
-			const storedTheme = getStoredTheme();
-			setTheme(storedTheme);
-
-			themeBtns.forEach((btn) => {
-				btn.addEventListener("click", () => {
-					setTheme(btn.dataset.theme || "system");
-				});
-			});
 
 			// Header light/dark toggle: flips whatever is showing right now
 			const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -1340,152 +1169,9 @@ const year = new Date().getFullYear();
 				display: none;
 			}
 
-			/* Footer */
-			.site-footer__grid {
-				display: grid;
-				grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
-				gap: var(--spacing-10);
-				padding-block: var(--spacing-16) var(--spacing-12);
-			}
-
-			.site-footer__tagline {
-				margin-top: var(--spacing-4);
-				max-width: 34ch;
-				font-size: var(--font-size-sm);
-				color: var(--color-text-secondary);
-			}
-
-			.site-footer__col .eyebrow,
-			.site-footer__widgets :global(.widget__title) {
-				margin-bottom: var(--spacing-4);
-			}
-
-			.site-footer__links {
-				display: grid;
-				gap: var(--spacing-3);
-				list-style: none;
-			}
-
-			.site-footer__links a {
-				display: inline-flex;
-				align-items: center;
-				gap: var(--spacing-2);
-				font-size: var(--font-size-sm);
-				color: var(--color-text-secondary);
-				text-decoration: none;
-			}
-
-			.site-footer__links a:hover {
-				color: var(--color-text);
-			}
-
-			.site-footer__links svg {
-				width: 15px;
-				height: 15px;
-			}
-
-			.site-footer__widgets :global(.widget-area) {
-				display: grid;
-				gap: var(--spacing-8);
-			}
-
-			.site-footer__widgets :global(.widget__title) {
-				font-family: var(--font-mono);
-				font-size: var(--font-size-label);
-				font-weight: 500;
-				letter-spacing: var(--tracking-wider);
-				text-transform: uppercase;
-				color: var(--color-muted);
-			}
-
-			.site-footer__widgets :global(.widget__content) {
-				font-size: var(--font-size-sm);
-				line-height: var(--leading-relaxed);
-				color: var(--color-text-secondary);
-			}
-
-			.site-footer__widgets :global(.widget__content ul) {
-				display: grid;
-				gap: var(--spacing-3);
-				list-style: none;
-			}
-
-			.site-footer__bottom-inner {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				justify-content: space-between;
-				gap: var(--spacing-4);
-				padding-block: var(--spacing-5);
-			}
-
-			.site-footer__meta {
-				font-size: var(--font-size-xs);
-				color: var(--color-muted);
-			}
-
-			.site-footer__meta a {
-				color: var(--color-text-secondary);
-			}
-
-			.theme-switcher {
-				display: inline-flex;
-				gap: 2px;
-				padding: 3px;
-				border-radius: var(--radius-full);
-				background: var(--color-fill);
-			}
-
-			.theme-btn {
-				display: grid;
-				place-items: center;
-				width: 1.75rem;
-				height: 1.75rem;
-				padding: 0;
-				border: 0;
-				border-radius: var(--radius-full);
-				background: transparent;
-				color: var(--color-muted);
-				cursor: pointer;
-				transition:
-					color var(--transition-fast),
-					background-color var(--transition-fast),
-					box-shadow var(--transition-fast);
-			}
-
-			.theme-btn:hover {
-				color: var(--color-text);
-			}
-
-			.theme-btn.active {
-				background: var(--color-surface);
-				color: var(--color-text);
-				box-shadow:
-					0 0 0 1px var(--color-ring),
-					var(--shadow-sm);
-			}
-
-			.theme-btn svg {
-				width: 15px;
-				height: 15px;
-			}
-
 			@media (forced-colors: active) {
-				.site-nav a[aria-current],
-				.theme-btn.active {
+				.site-nav a[aria-current] {
 					border: 1px solid CanvasText;
-				}
-			}
-
-			@media (max-width: 900px) {
-				.site-footer__grid {
-					grid-template-columns: repeat(2, minmax(0, 1fr));
-					gap: var(--spacing-8);
-					padding-block: var(--spacing-12) var(--spacing-10);
-				}
-
-				.site-footer__brand {
-					grid-column: 1 / -1;
 				}
 			}
 
@@ -1523,10 +1209,6 @@ const year = new Date().getFullYear();
 			}
 
 			@media (max-width: 560px) {
-				.site-footer__grid {
-					grid-template-columns: minmax(0, 1fr);
-				}
-
 				.brand__name {
 					max-width: 9rem;
 				}

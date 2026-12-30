@@ -2,7 +2,6 @@
 import {
 	getTaxonomyTermsWithCacheHint,
 	getEmDashCollection,
-	getTermsForEntries,
 	decodeSlug,
 } from "emdash";
 import Base from "../../layouts/Base.astro";
@@ -36,61 +35,29 @@ if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
 }
 
-// Single batched query for tags on every post in this category, rather
-// than calling getEntryTerms() per post (which would be one round-trip
-// per post).
-const tagsByEntry = await getTermsForEntries(
-	"posts",
-	posts.map((p) => p.data.id),
-	"tag",
-);
-const filteredPosts = posts.map((post) => ({
-	post,
-	tags: tagsByEntry.get(post.data.id) ?? [],
-}));
 ---
 
 <Base title={`Kategori ${term.label}`} description={`Semua artikel dalam kategori ${term.label}`}>
 	<header class="band intro">
-		<div class="frame archive-intro">
-			<div class="archive-intro__text">
-				<p class="eyebrow">Kategori</p>
-				<h1 class="intro__title">{term.label}</h1>
-				<p class="intro__lead">
-					{term.description || `Artikel dalam kategori ${term.label}, dari yang terbaru.`}
-				</p>
-			</div>
-			<a href="/posts" class="arrow-link">
-				Semua artikel
-				<svg
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.75"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M5 12h14"></path>
-					<path d="m12 5 7 7-7 7"></path>
-				</svg>
-			</a>
+		<div class="frame">
+			<p class="eyebrow">Kategori</p>
+			<h1 class="intro__title">{term.label}</h1>
+			{term.description && <p class="intro__lead">{term.description}</p>}
 		</div>
 	</header>
 
 	<section class="band section">
 		<div class="frame">
 			{
-				filteredPosts.length > 0 ? (
+				posts.length > 0 ? (
 					<>
-						<div class="post-grid">
-							{filteredPosts.map(({ post, tags }) => (
-								<PostCard
-									post={post}
-									tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
-								/>
+						<ul class="tile-grid">
+							{posts.map((post) => (
+								<li>
+									<PostCard post={post} variant="tile" />
+								</li>
 							))}
-						</div>
+						</ul>
 						<Pagination
 							basePath={`/category/${term.slug}`}
 							cursor={cursor}
@@ -100,11 +67,11 @@ const filteredPosts = posts.map((post) => ({
 				) : (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "Nothing here yet"}
+							{cursor ? "Tidak ada lagi" : "Belum ada artikel"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "This page is past the last post."
+								? "Halaman ini sudah melewati artikel terakhir."
 								: `Belum ada artikel dalam kategori ${term.label}.`}
 						</p>
 						<div class="empty-state__actions">
@@ -112,7 +79,7 @@ const filteredPosts = posts.map((post) => ({
 								href={cursor ? `/category/${term.slug}` : "/posts"}
 								class="btn btn--ghost"
 							>
-								{cursor ? "Back to the first page" : "Browse all posts"}
+								{cursor ? "Kembali ke halaman pertama" : "Lihat semua artikel"}
 							</a>
 						</div>
 					</div>
@@ -121,18 +88,3 @@ const filteredPosts = posts.map((post) => ({
 		</div>
 	</section>
 </Base>
-
-<style>
-	.archive-intro {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		align-items: last baseline;
-		justify-content: space-between;
-		gap: var(--spacing-5) var(--spacing-10);
-	}
-
-	.archive-intro__text {
-		min-width: 0;
-	}
-</style>

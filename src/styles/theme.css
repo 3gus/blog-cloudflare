@@ -1,3 +1,7 @@
+/*
+ * Apple-style theme, modelled on apple.com/newsroom: grey canvas, white
+ * rounded tiles, SF system type, Apple blue for anything you can press.
+ */
 :root {
 	--color-bg: light-dark(#f5f5f7, #000000);
 	--color-surface: light-dark(#ffffff, #1c1c1e);
@@ -26,14 +30,15 @@
 
 	/*
 	 * One gutter for every page: Apple uses 16px on phones and 22px from
-	 * tablet up. Nothing is inset further, so text and images share the
-	 * same left edge on the home page, the archive and articles alike.
+	 * tablet up, so every title, tile and paragraph shares one left edge.
 	 */
 	--frame-margin: 0px;
 	--frame-padding: 16px;
+	--wide-width: 1180px;
 
-	--radius-lg: 16px;
-	--radius-xl: 20px;
+	--radius-lg: 12px;
+	--radius-xl: 18px;
+	--tile-radius: 18px;
 	--card-padding: 0px;
 
 	--shadow-card: none;
@@ -48,15 +53,15 @@
 }
 
 body {
+	background: var(--color-bg);
 	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-body);
 	letter-spacing: -0.006em;
+	-webkit-font-smoothing: antialiased;
 }
 
 h1,
-h2:not(.eyebrow),
-h3:not(.eyebrow),
-.intro__title,
-.section-head__title {
+h2,
+h3 {
 	font-family: var(--font-heading);
 }
 
@@ -84,10 +89,10 @@ h3:not(.eyebrow),
 }
 
 :root:root:root .intro {
-	padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
+	padding-block: clamp(1.75rem, 1.25rem + 2vw, 3.5rem) clamp(1rem, 0.75rem + 1vw, 2rem);
 }
 
-/* ---------- Global nav: a bold dark bar in both themes ---------- */
+/* ---------- Global nav: a dark bar in both themes ---------- */
 
 :root:root:root .site-header {
 	z-index: 70;
@@ -103,7 +108,7 @@ h3:not(.eyebrow),
 
 :root:root:root .site-header__inner {
 	flex-wrap: nowrap;
-	min-height: 56px;
+	min-height: 52px;
 	padding-block: 0;
 	gap: var(--spacing-8);
 	border-inline: 0;
@@ -112,23 +117,29 @@ h3:not(.eyebrow),
 :root:root:root .brand {
 	gap: 10px;
 	font-family: var(--font-heading);
-	font-size: 1.1875rem;
-	font-weight: 700;
-	letter-spacing: -0.025em;
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
 	color: var(--nav-fg);
 }
 
+:root:root:root .brand__logo {
+	width: 30px;
+	height: 30px;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
 :root:root:root .brand__mark {
-	width: 32px;
-	height: 32px;
+	width: 30px;
+	height: 30px;
 	border-radius: 50%;
 	background: linear-gradient(135deg, #2997ff 0%, #0050c8 55%, #5e2bd6 100%);
-	box-shadow:
-		inset 0 0 0 1px rgb(255 255 255 / 0.18),
-		0 2px 10px rgb(41 151 255 / 0.35);
 	color: #fff;
-	font-size: 0.9375rem;
-	font-weight: 800;
+	font-size: 0.875rem;
+	font-weight: 700;
 }
 
 :root:root:root .brand__name {
@@ -161,7 +172,7 @@ h3:not(.eyebrow),
 	background: none;
 	box-shadow: none;
 	font-size: 0.875rem;
-	font-weight: 500;
+	font-weight: 400;
 	color: var(--nav-fg-dim);
 }
 
@@ -172,7 +183,6 @@ h3:not(.eyebrow),
 	color: var(--nav-fg);
 }
 
-/* Active page: a short brand-blue bar along the bottom edge */
 :root:root:root .site-nav a[aria-current]::after {
 	content: "";
 	position: absolute;
@@ -190,8 +200,8 @@ h3:not(.eyebrow),
 :root:root:root .header-btn,
 :root:root:root .site-search-link {
 	place-items: center;
-	width: 36px;
-	height: 36px;
+	width: 40px;
+	height: 40px;
 	border: 0;
 	border-radius: 50%;
 	background: none;
@@ -269,13 +279,11 @@ h3:not(.eyebrow),
 /* Full-screen menu (phones) */
 .mobile-menu {
 	position: fixed;
-	inset: 56px 0 0;
+	inset: var(--header-height, 52px) 0 0;
 	z-index: 60;
 	overflow-y: auto;
 	padding: var(--spacing-6) var(--frame-padding) var(--spacing-12);
 	background: #000;
-	backdrop-filter: saturate(180%) blur(20px);
-	-webkit-backdrop-filter: saturate(180%) blur(20px);
 	color: #f5f5f7;
 	animation: menu-in 240ms var(--ease-out);
 }
@@ -300,7 +308,7 @@ h3:not(.eyebrow),
 	padding-block: 8px;
 	font-family: var(--font-heading);
 	font-size: 1.75rem;
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: -0.02em;
 	color: #f5f5f7;
 	text-decoration: none;
@@ -313,8 +321,10 @@ h3:not(.eyebrow),
 .mobile-menu__label {
 	margin-top: var(--spacing-8);
 	margin-bottom: var(--spacing-2);
-	font-size: var(--font-size-sm);
+	font-size: 0.75rem;
 	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
 	color: rgb(245 245 247 / 0.56);
 }
 
@@ -322,7 +332,6 @@ h3:not(.eyebrow),
 	display: block;
 	padding-block: 7px;
 	font-size: 1.0625rem;
-	font-weight: 500;
 	color: rgb(245 245 247 / 0.86);
 	text-decoration: none;
 }
@@ -333,7 +342,7 @@ h3:not(.eyebrow),
 
 @media (max-width: 640px) {
 	:root:root:root .site-header__inner {
-		min-height: 56px;
+		min-height: 52px;
 		gap: var(--spacing-2);
 	}
 
@@ -342,7 +351,8 @@ h3:not(.eyebrow),
 	}
 
 	:root:root:root .site-header__actions {
-		gap: 2px;
+		gap: 0;
+		margin-inline-end: -8px;
 	}
 
 	:root:root:root .menu-toggle {
@@ -352,65 +362,71 @@ h3:not(.eyebrow),
 
 /* ---------- Type ---------- */
 
+/* Apple's eyebrow: small, uppercase, grey */
 :root:root:root .eyebrow {
 	font-family: inherit;
-	font-size: var(--font-size-sm);
+	font-size: 0.75rem;
 	font-weight: 600;
-	letter-spacing: 0;
-	text-transform: none;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
 	color: var(--color-text-secondary);
 }
 
-:root:root:root .intro__title {
-	font-size: var(--font-size-display);
+:root:root:root .intro__title,
+.large-title {
+	font-family: var(--font-heading);
+	font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+	font-weight: 700;
 	line-height: 1.08;
-	letter-spacing: var(--tracking-tight);
+	letter-spacing: -0.028em;
 }
 
-:root:root:root .intro__subtitle {
-	margin-top: var(--spacing-2);
-	font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+:root:root:root .intro__lead {
+	margin-top: var(--spacing-3);
+	font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.5rem);
 	font-weight: 500;
-	line-height: 1.3;
-	letter-spacing: -0.01em;
-	color: var(--color-text-secondary);
-}
-
-:root:root:root .intro__lead,
-:root:root:root .post-header__lead {
-	font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
-	line-height: 1.5;
+	line-height: 1.33;
 	color: var(--color-text-secondary);
 }
 
 :root:root:root .section-head__title {
-	font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+	font-family: var(--font-heading);
+	font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
 	font-weight: 700;
-	letter-spacing: var(--tracking-tight);
+	letter-spacing: -0.02em;
 }
 
-/* ---------- Chips and links ---------- */
+/* ---------- Controls ---------- */
 
 :root:root:root .chip {
-	padding: 4px 14px;
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 16px;
+	border-radius: var(--radius-full);
 	background: var(--color-surface);
 	box-shadow: none;
-	font-size: var(--font-size-sm);
+	font-size: 0.875rem;
+	font-weight: 400;
 	color: var(--color-text);
+	white-space: nowrap;
+	transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 :root:root:root .chip:hover {
-	background: var(--color-brand);
-	color: var(--color-on-brand);
+	background: var(--color-text);
+	color: var(--color-bg);
 	box-shadow: none;
 }
 
-:root:root:root .post .chip,
-:root:root:root .post-header__tags .chip {
-	padding: 1px 10px;
-	background: var(--color-fill);
-	font-size: var(--font-size-xs);
-	color: var(--color-text-secondary);
+:root:root:root .btn {
+	min-height: 44px;
+	padding-inline: 22px;
+	border-radius: var(--radius-full);
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	font-size: 1.0625rem;
+	font-weight: 400;
 }
 
 :root:root:root .btn--ghost {
@@ -423,114 +439,147 @@ h3:not(.eyebrow),
 	color: var(--color-brand);
 }
 
-/* ---------- Post cards: flat, image and text on the page edge ---------- */
+.pill-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 24px;
+	border-radius: var(--radius-full);
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	font-size: 1.0625rem;
+	text-decoration: none;
+	transition: background-color var(--transition-fast);
+}
 
-/* Single-author blog: the byline on every card is noise */
-:root:root:root .post .byline {
+.pill-btn:hover {
+	background: var(--color-brand-hover);
+}
+
+/* ---------- Topic strip: one swipeable row at every width ---------- */
+
+.topic-strip {
+	margin-top: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+	margin-inline: calc(-1 * var(--frame-padding));
+}
+
+.topic-strip__list {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	padding: 2px var(--frame-padding);
+	list-style: none;
+	scroll-padding-inline: var(--frame-padding);
+	scrollbar-width: none;
+	/* Fade the cut-off chip so the row reads as scrollable */
+	mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+.topic-strip__list::-webkit-scrollbar {
 	display: none;
 }
 
-:root:root:root .post--card,
-:root:root:root .post--feature {
-	padding: 0;
-	border-radius: 0;
-	background: none;
-	box-shadow: none;
-	overflow: visible;
+.topic-strip__list > li {
+	flex-shrink: 0;
 }
 
-:root:root:root .post__media {
-	border-radius: var(--radius-lg);
+/* ---------- Tile grid (home, categories, tags) ---------- */
+
+.tile-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	list-style: none;
 }
 
-:root:root:root .post--card .post__link {
-	padding: var(--spacing-4) 0 var(--spacing-2);
+@media (min-width: 735px) {
+	.tile-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
 }
 
-:root:root:root .post--card .post__footer {
-	padding: 0;
+@media (min-width: 1068px) {
+	.tile-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
-:root:root:root .post__title {
+/* ---------- Footer: Apple's small grey colophon ---------- */
+
+.site-footer {
+	margin-top: auto;
+	border-top: 0.5px solid var(--color-border);
+	background: var(--color-bg);
+	font-size: 0.75rem;
+	line-height: 1.33;
+	color: var(--color-text-secondary);
+}
+
+.site-footer__inner {
+	display: grid;
+	gap: 12px;
+	padding-block: 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.site-footer__about strong {
 	font-weight: 600;
-	letter-spacing: var(--tracking-snug);
+	color: var(--color-text);
 }
 
-:root:root:root .post:hover .post__title {
-	color: var(--color-brand);
+.site-footer__about span::before {
+	content: " · ";
 }
 
-:root:root:root .post--feature {
-	gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-	align-items: center;
+.site-footer__links {
+	display: flex;
+	flex-wrap: wrap;
+	list-style: none;
 }
 
-:root:root:root .post--feature .post__body {
-	padding: 0;
-	gap: var(--spacing-5);
+.site-footer__links li + li::before {
+	content: "";
+	display: inline-block;
+	width: 1px;
+	height: 0.75em;
+	margin-inline: 10px;
+	background: var(--color-border);
+	vertical-align: -1px;
 }
 
-:root:root:root .post--feature .post__footer {
-	padding-top: 0;
-	border-top: 0;
+.site-footer__links a {
+	color: var(--color-text-secondary);
+	text-decoration: none;
 }
 
-:root:root:root .post--feature .post__cta {
-	color: var(--color-brand);
+.site-footer__links a:hover {
+	color: var(--color-text);
+	text-decoration: underline;
 }
 
-:root:root:root .post-grid {
-	row-gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+.site-footer__legal {
+	color: var(--color-muted);
 }
 
-@media (max-width: 900px) {
-	:root:root:root .post--feature .post__body {
-		padding: var(--spacing-4) 0 0;
+/* ---------- Article body ---------- */
+
+.prose {
+	--prose-color: var(--color-text);
+}
+
+:root:root:root .prose {
+	font-size: 1.0625rem;
+	line-height: 1.6;
+}
+
+@media (min-width: 1068px) {
+	:root:root:root .prose {
+		font-size: 1.1875rem;
+		line-height: 1.58;
 	}
-
-	:root:root:root .post--feature .post__title {
-		font-size: 1.625rem;
-	}
 }
 
-:root:root:root .post--row {
-	padding-block: var(--spacing-6);
-}
-
-/* ---------- Article page ---------- */
-
-:root:root:root .post-header {
-	padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) var(--spacing-6);
-}
-
-:root:root:root .post-header__inner {
-	max-width: none;
-	margin-inline: 0;
-}
-
-:root:root:root .post-header__title {
-	max-width: 24ch;
-	font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
-	line-height: 1.12;
-}
-
-:root:root:root .back-link {
-	margin-block-end: var(--spacing-6);
-}
-
-:root:root:root .post-hero {
-	padding-block: 0 var(--spacing-4);
-}
-
-:root:root:root .post-hero__media {
-	border-radius: var(--radius-lg);
-}
-
-:root:root:root .post-hero__media::after {
-	outline: 0;
-}
-
-/* Article links in Apple blue, underline on hover only */
 .prose a,
 .post-content a {
 	color: var(--color-brand);
